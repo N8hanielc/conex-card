@@ -32,16 +32,44 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15
 .banner{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--muted)}
 .banner b{color:var(--fg);font-weight:600}
 
-/* the card itself — 3.5 × 2 in proportions */
+/* 3D stage: card floats, turns on drag, flips on tap — 3.5 × 2 in proportions */
+html,body{overflow-x:hidden}
+.stage{position:relative;perspective:1100px;padding-block:18px 30px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.stage:active{cursor:grabbing}
+.stage:focus-visible .card3d{outline:2px solid var(--accent);outline-offset:6px;border-radius:14px}
+.float{transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.card3d{position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;--sx:45%}
+.shadow{position:absolute;left:12%;right:12%;bottom:4px;height:22px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.32),rgba(0,0,0,0));filter:blur(4px);z-index:-1}
+@media (prefers-reduced-motion:no-preference){
+  .float{animation:bob 5.5s ease-in-out infinite}
+  .shadow{animation:shade 5.5s ease-in-out infinite}
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shade{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.86);opacity:.7}}
+
 .card{position:relative;aspect-ratio:7/4;max-width:100%;border-radius:14px;padding:22px 22px 18px;
   display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden;
-  background:var(--c-bg);color:var(--c-ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px -12px rgba(0,0,0,.35)}
-.card::after{content:"";position:absolute;inset:auto -30% -55% auto;width:70%;aspect-ratio:1;border-radius:50%;
+  background:var(--c-bg);color:var(--c-ink);box-shadow:0 1px 2px rgba(0,0,0,.1);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card.front::after{content:"";position:absolute;inset:auto -30% -55% auto;width:70%;aspect-ratio:1;border-radius:50%;
   border:1px solid var(--c-accent);opacity:.35;pointer-events:none}
-.card[data-color="pine"]{--c-bg:#1F3B33;--c-ink:#F2EBDD;--c-accent:#C9A86A}
-.card[data-color="navy"]{--c-bg:#1B2333;--c-ink:#EDEFF4;--c-accent:#8FB3D9}
-.card[data-color="plum"]{--c-bg:#3A2234;--c-ink:#F4E7ED;--c-accent:#D9A3BA}
-.card[data-color="stone"]{--c-bg:#E9EBE4;--c-ink:#1E2420;--c-accent:#4F6B5B}
+.card.back{position:absolute;inset:0;transform:rotateY(180deg);flex-direction:row;align-items:center;justify-content:flex-start;gap:18px}
+.back-qr{width:46%;flex:none;aspect-ratio:1;background:#fff;padding:7px;border-radius:9px;position:relative;z-index:1}
+.back-qr svg{display:block;width:100%;height:100%}
+.back-text{min-width:0;position:relative;z-index:1}
+.back-mono{font-family:var(--f-display);font-size:34px;line-height:1;color:var(--c-accent);margin:0 0 10px}
+.back-name{font-family:var(--f-display);font-size:18px;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.back-hint{font-size:12.5px;opacity:.8;margin:6px 0 0}
+.card.back::before{content:"";position:absolute;inset:-40% auto auto -25%;width:65%;aspect-ratio:1;border-radius:50%;
+  border:1px solid var(--c-accent);opacity:.3;pointer-events:none}
+.shine{position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;
+  background:linear-gradient(115deg,rgba(255,255,255,0) calc(var(--sx) - 22%),rgba(255,255,255,.16) var(--sx),rgba(255,255,255,0) calc(var(--sx) + 22%))}
+.hint{text-align:center;font-size:13px;color:var(--muted);margin:-6px 0 0}
+[data-color="pine"]{--c-bg:#1F3B33;--c-ink:#F2EBDD;--c-accent:#C9A86A}
+[data-color="navy"]{--c-bg:#1B2333;--c-ink:#EDEFF4;--c-accent:#8FB3D9}
+[data-color="plum"]{--c-bg:#3A2234;--c-ink:#F4E7ED;--c-accent:#D9A3BA}
+[data-color="stone"]{--c-bg:#E9EBE4;--c-ink:#1E2420;--c-accent:#4F6B5B}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .card-name{font-family:var(--f-display);font-size:clamp(23px,7vw,30px);line-height:1.08;margin:0;text-wrap:balance;min-width:0;overflow-wrap:anywhere}
 .card-role{font-size:13.5px;margin-top:6px;opacity:.85}
@@ -93,7 +121,10 @@ input[type=text],input[type=tel],input[type=email]{font:400 16px var(--f-body);c
 
   <div class="banner" id="banner"><b>This is an example.</b> Tap “Edit details” to put in your own info. It saves on this phone.</div>
 
-  <div class="card" id="card" data-color="pine">
+  <div class="stage" id="stage" tabindex="0" role="button" aria-label="Business card. Drag to turn it, tap to flip to the QR code.">
+   <div class="float">
+    <div class="card3d" id="card3d" data-color="pine">
+  <div class="card front" id="card">
     <div class="card-head">
       <div style="min-width:0">
         <p class="card-name" id="cName"></p>
@@ -103,15 +134,22 @@ input[type=text],input[type=tel],input[type=email]{font:400 16px var(--f-body);c
       <img class="card-photo" id="cPhoto" alt="" hidden>
     </div>
     <div class="card-lines" id="cLines"></div>
+    <div class="shine"></div>
   </div>
-
-  <div class="panel qr-row">
-    <div class="qr" id="qr" aria-label="QR code with contact details"></div>
-    <div class="qr-text">
-      <h2 id="qrTitle">Scan to save my contact</h2>
-      <p>Point any phone camera here. It opens straight into “Add Contact.”</p>
+  <div class="card back" aria-hidden="true">
+    <div class="back-qr" id="qr"></div>
+    <div class="back-text">
+      <p class="back-mono" id="bMono"></p>
+      <p class="back-name" id="bName"></p>
+      <p class="back-hint">Point a phone camera at the code to save this contact</p>
     </div>
+    <div class="shine"></div>
   </div>
+    </div>
+   </div>
+   <div class="shadow"></div>
+  </div>
+  <p class="hint" id="hint">Drag to turn · tap to flip for the QR code</p>
 
   <div class="actions" id="actions">
     <button class="primary" id="shareBtn" type="button">Share contact (AirDrop, Text…)</button>
@@ -190,14 +228,16 @@ function vcard(d,withPhoto){
   if(d.email)L.push('EMAIL;TYPE=INTERNET:'+d.email.trim());
   if(d.website)L.push('URL:'+site(d.website));
   if(d.address)L.push('ADR;TYPE=WORK:;;'+esc(d.address)+';;;;');
-  if(d.note)L.push('NOTE:'+esc(d.note));
+  if(d.note&&withPhoto)L.push('NOTE:'+esc(d.note)); // kept out of the QR so the code stays easy to scan
   if(withPhoto&&d.photo&&d.photo.indexOf('base64,')>0)L.push('PHOTO;ENCODING=b;TYPE=JPEG:'+d.photo.split('base64,')[1]);
   L.push('END:VCARD');return L.join('\r\n');
 }
 
 function render(){
   const d=data;
-  $('card').dataset.color=d.color||'pine';
+  $('card3d').dataset.color=d.color||'pine';
+  $('bName').textContent=d.company||d.name||'';
+  $('bMono').textContent=(d.name||'?').split(/\s+/).filter(Boolean).map(function(w){return w[0]}).slice(0,2).join('').toUpperCase();
   $('cName').textContent=d.name||'Your Name';
   $('cRole').textContent=[d.title,d.company].filter(Boolean).join(' · ');
   $('cNote').textContent=d.note||''; $('cNote').hidden=!d.note;
@@ -210,7 +250,6 @@ function render(){
   $('banner').hidden=!isExample||viewer;
   const first=(d.name||'').split(' ')[0];
   $('heading').textContent=viewer?('Contact card'):'My card';
-  $('qrTitle').textContent=viewer?('Scan to save '+(first||'this contact')):'Scan to save my contact';
   const q=$('qr');
   if(window.qrcode){
     try{
@@ -292,6 +331,40 @@ $('form').addEventListener('submit',function(e){
   }
   render();closeForm();toast('Card saved');
 });
+
+// 3D card: idle sway, drag to turn, tap to flip, snaps to a face on release
+const c3=$('card3d'),stage=$('stage');
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ry=0,rx=0,drag=null,idle=!reduce,raf=0,t0=performance.now();
+function apply(){
+  c3.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+  const n=ry*Math.PI/180;c3.style.setProperty('--sx',(50+Math.sin(n)*40+rx*1.2).toFixed(1)+'%');
+}
+function sway(now){if(!idle)return;const t=now-t0;ry=Math.sin(t/1700)*16;rx=Math.sin(t/2300)*5;apply();raf=requestAnimationFrame(sway)}
+function stopIdle(){idle=false;cancelAnimationFrame(raf)}
+function settle(target){c3.style.transition='transform .75s cubic-bezier(.2,.85,.25,1.08)';ry=target;rx=0;apply()}
+function flip(){stopIdle();settle(Math.round(ry/180)*180+180)}
+stage.addEventListener('pointerdown',function(e){
+  if(e.button>0)return;stopIdle();c3.style.transition='none';
+  drag={x:e.clientX,y:e.clientY,ry:ry,rx:rx,lx:e.clientX,lt:e.timeStamp,v:0,moved:false};
+  try{stage.setPointerCapture(e.pointerId)}catch(err){}
+});
+stage.addEventListener('pointermove',function(e){
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)>5||Math.abs(dy)>5)drag.moved=true;
+  ry=drag.ry+dx*0.6;rx=Math.max(-22,Math.min(22,drag.rx-dy*0.3));
+  const dt=e.timeStamp-drag.lt;if(dt>0)drag.v=drag.v*0.4+((e.clientX-drag.lx)/dt)*0.6;
+  drag.lx=e.clientX;drag.lt=e.timeStamp;apply();
+});
+function release(tap){
+  if(!drag)return;const d=drag;drag=null;
+  if(tap&&!d.moved){settle(Math.round(ry/180)*180+180);return}
+  settle(Math.round((ry+d.v*160)/180)*180);
+}
+stage.addEventListener('pointerup',function(){release(true)});
+stage.addEventListener('pointercancel',function(){release(false)});
+stage.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+if(idle)raf=requestAnimationFrame(sway);else apply();
 
 render();
 })();
