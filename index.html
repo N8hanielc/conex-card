@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Pocket Business Card</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +25,10 @@
   --accent:#CFE0D4; --on-accent:#111513; color-scheme:dark }
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.45;margin:0;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top h1{font:600 13px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
@@ -48,7 +51,7 @@ html,body{overflow-x:hidden}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes shade{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.86);opacity:.7}}
 
-.card{position:relative;aspect-ratio:7/4;max-width:100%;border-radius:14px;padding:22px 22px 18px;
+.card{position:relative;aspect-ratio:7/4;max-width:100%;border-radius:14px;padding:18px 20px 16px;
   display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden;
   background:var(--c-bg);color:var(--c-ink);box-shadow:0 1px 2px rgba(0,0,0,.1);
   backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -75,7 +78,7 @@ html,body{overflow-x:hidden}
 .card-role{font-size:13.5px;margin-top:6px;opacity:.85}
 .card-note{font-size:12.5px;margin-top:4px;color:var(--c-accent)}
 .card-photo{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--c-accent)}
-.card-lines{display:grid;gap:3px;font-size:13px;position:relative;z-index:1;min-width:0}
+.card-lines{display:grid;gap:2px;font-size:12.5px;line-height:1.35;position:relative;z-index:1;min-width:0}
 .card-lines div{overflow-wrap:anywhere}
 .card-lines span{display:inline-block;width:14px;color:var(--c-accent);font-weight:600}
 
@@ -277,7 +280,8 @@ function render(){
   $('cRole').textContent=[d.title,d.company].filter(Boolean).join(' · ');
   $('cNote').textContent=d.note||''; $('cNote').hidden=!d.note;
   const lines=$('cLines');lines.innerHTML='';
-  [['T',d.phone],['E',d.email],['W',d.website],['A',d.address]].forEach(function(p){
+  const web=(d.website||'').trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/+$/,'');
+  [['T',d.phone],['E',d.email],['W',web],['A',d.address]].forEach(function(p){
     if(!p[1])return;const div=document.createElement('div');const s=document.createElement('span');s.textContent=p[0];
     div.appendChild(s);div.appendChild(document.createTextNode(' '+p[1]));lines.appendChild(div);
   });
@@ -373,8 +377,13 @@ $('form').addEventListener('submit',function(e){
 const c3=$('card3d'),stage=$('stage');
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ry=0,rx=0,drag=null,idle=!reduce,raf=0,t0=performance.now();
+const faceF=c3.querySelector('.card.front'),faceB=c3.querySelector('.card.back');
 function apply(){
   c3.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+  // Safari ignores backface-visibility on layered children, so hide the face turned away ourselves
+  const showFront=Math.cos(ry*Math.PI/180)>=0;
+  faceF.style.visibility=showFront?'visible':'hidden';
+  faceB.style.visibility=showFront?'hidden':'visible';
   const n=ry*Math.PI/180;c3.style.setProperty('--sx',(50+Math.sin(n)*40+rx*1.2).toFixed(1)+'%');
 }
 function sway(now){if(!idle)return;const t=now-t0;ry=Math.sin(t/1700)*16;rx=Math.sin(t/2300)*5;apply();raf=requestAnimationFrame(sway)}
