@@ -7,9 +7,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0A0A0A">
 <title>Conex Card</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Conex — dark, editorial. One phone column; the metal card is the hero. */
 :root{
@@ -17,8 +14,9 @@
   --border:#2A2826; --border-2:#2E2B27; --divider:#1C1B19;
   --fg:#E8E4DC; --muted:#A8A39A; --faint:#8A857D;
   --gold:#C9A96E; --gold-hover:#D9BD86; --on-gold:#0A0A0A;
-  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
-  --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif:var(--display);
   /* aliases for older rules */
   --line:var(--border); --accent:var(--gold); --on-accent:var(--on-gold); --f-body:var(--sans); --f-display:var(--serif);
   color-scheme:dark;
@@ -35,19 +33,21 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:44px}
 .wordmark{display:flex;align-items:center;gap:9px;font:600 13px/1 var(--sans);letter-spacing:.3em;color:var(--fg);white-space:nowrap}
 .wordmark .mark{width:19px;height:12px;border-radius:3px;border:1.5px solid var(--gold);box-shadow:0 2.5px 0 -1px #6b5a3b;flex:none}
-.top h1{margin:0;font:500 12px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-align:center;white-space:nowrap}
+.top h1{margin:0;font:600 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;white-space:nowrap}
 .top #editBtn{justify-self:end}
 @media (max-width:360px){.top h1{display:none}}
 .pill-btn{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--border);background:transparent;color:var(--fg);
   font:500 13px/1 var(--sans);cursor:pointer;transition:border-color .2s}
 .pill-btn:hover{border-color:var(--gold)}
+.free-cta{display:flex;flex-direction:column;gap:12px;padding-top:4px}
+.free-cta .primary{min-height:60px;font-size:17px}
 .banner{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .banner b{color:var(--fg);font-weight:600}
 .intro{display:flex;flex-direction:column;gap:10px;margin-top:6px}
-.eyebrow{margin:0;display:flex;align-items:center;gap:8px;font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.eyebrow{margin:0;display:flex;align-items:center;gap:8px;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,169,110,.18)}
-.headline{margin:0;font:400 34px/1 var(--serif);letter-spacing:-.015em;text-wrap:balance}
-.headline em{color:var(--gold)}
+.headline{margin:0;font:700 32px/1.06 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.headline em{color:var(--gold);font-style:normal}
 .is-viewer .owner-only{display:none}
 
 /* ---------- The Conex card: metal, engraved, floating ---------- */
@@ -82,16 +82,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 .who{min-width:0}
 .card-name{margin:0;font:500 clamp(12px,3.9vw,15px)/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;overflow-wrap:anywhere}
 .card-role{margin:4px 0 0;font:400 9px/1.3 var(--sans);letter-spacing:.26em;text-transform:uppercase}
-.card-note{margin:4px 0 0;font:italic 13px/1.2 var(--serif)}
-.card-mono{font:30px/1 var(--serif);flex:none}
+.card-note{margin:5px 0 0;font:500 11px/1.3 var(--sans);letter-spacing:.01em;opacity:.9}
+.card-mono{font:700 26px/1 var(--display);letter-spacing:-.02em;flex:none}
 .card-photo{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1.5px var(--m-ink),0 2px 6px rgba(0,0,0,.35)}
 .card.back{transform:rotateY(180deg)}
 .back .face{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}
-.back-qr{width:36%;flex:none;aspect-ratio:1;background:#F3EFE6;padding:7px;border-radius:10px;
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.35);color:#333;font-size:10px;overflow:hidden}
+.back-qr{width:38%;flex:none;aspect-ratio:1;border-radius:10px;color:var(--m-ink);font-size:10px;overflow:hidden;
+  background:var(--m-panel);padding:3px;box-shadow:inset 0 1px 2px rgba(0,0,0,.22),inset 0 -1px 0 rgba(255,255,255,.35),0 1px 0 rgba(255,255,255,.3)}
+.back-qr.plate{background:none;padding:0;box-shadow:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.55))}
 .back-qr svg{display:block;width:100%;height:100%}
 .back-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:7px}
-.back-name{margin:0;font:19px/1.05 var(--serif);overflow-wrap:anywhere}
+.back-name{margin:0;font:600 16px/1.15 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
 .card-lines{display:grid;gap:3px;font:400 10.5px/1.3 var(--sans);min-width:0}
 .card-lines div{overflow-wrap:anywhere}
 .card-lines span{display:inline-block;width:13px;font-weight:600;opacity:.75}
@@ -129,8 +130,8 @@ button:focus-visible,input:focus-visible,.pill-btn:focus-visible{outline:2px sol
 /* ---------- Edit form ---------- */
 .panel{background:var(--surface-2);border:1px solid var(--divider);border-radius:18px;padding:22px 18px}
 form{display:flex;flex-direction:column;gap:16px}
-form h2{font:400 28px/1.05 var(--serif);margin:0}
-form label,fieldset legend{display:flex;flex-direction:column;gap:8px;font:500 11px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+form h2{font:700 24px/1.1 var(--display);letter-spacing:-.02em;margin:0}
+form label,fieldset legend{display:flex;flex-direction:column;gap:8px;font:600 12px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 fieldset legend{padding:0;margin-bottom:10px}
 input[type=text],input[type=tel],input[type=email]{font:400 16px var(--sans);letter-spacing:0;text-transform:none;color:var(--fg);background:var(--bg);
@@ -169,12 +170,12 @@ body.is-viewer{background:radial-gradient(85% 26% at 50% 24%,rgba(201,160,80,.20
 .is-viewer .wordmark .mark{width:16px;height:10px;border-radius:2px}
 .is-viewer .top h1{font:400 14px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);white-space:normal;display:block}
 .v-head{text-align:center;display:flex;flex-direction:column;gap:6px;padding-top:4px}
-.v-name{margin:0;font:400 38px/1 var(--serif);letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.v-name{margin:0;font:700 34px/1.06 var(--display);letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}
 .v-role{margin:0;font-size:14px;color:var(--muted)}
 .v-list{border:1px solid #22201E;border-radius:18px;background:var(--surface-2);overflow:hidden}
 .v-row{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:10px 18px;border-bottom:1px solid var(--divider)}
 .v-row:last-child{border-bottom:0}
-.v-row span:first-child{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.v-row span:first-child{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
 .v-row span:last-child{font-size:15px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 @media (prefers-reduced-motion:no-preference){
   .is-viewer .float{animation:arrive 1.2s cubic-bezier(.2,.8,.2,1) both,bob 6s ease-in-out 1.2s infinite}
@@ -191,21 +192,142 @@ body.is-viewer{background:radial-gradient(85% 26% at 50% 24%,rgba(201,160,80,.20
   100%{opacity:1;transform:none}}
 @keyframes glow{0%{opacity:0;scale:.4}60%{opacity:1;scale:1.15}100%{opacity:.85;scale:1}}
 @keyframes rise{0%{opacity:0;translate:0 18px}100%{opacity:1;translate:0 0}}
+/* ---------- Welcome ---------- */
+body:not(.is-welcome) .welcome{display:none}
+.is-welcome .wrap{display:none}
+.welcome{max-width:440px;margin:0 auto;display:flex;flex-direction:column}
+.w-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.w-by{font-size:12px;color:var(--faint)}
+.w-by a,.credit a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border-2)}
+.w-by a:hover,.credit a:hover{color:var(--gold);border-color:var(--gold)}
+.hero{position:relative;height:clamp(330px,104vw,430px);margin-top:4px;
+  background:radial-gradient(70% 38% at 50% 82%,rgba(201,160,80,.30),rgba(201,160,80,0) 72%)}
+.hero::after{content:"";position:absolute;left:0;right:0;top:76%;height:1px;background:linear-gradient(90deg,rgba(201,169,110,0),rgba(201,169,110,.22),rgba(201,169,110,0))}
+.hero .hc{position:absolute;perspective:900px}
+.hero .hc-back{left:2%;top:10%;width:62%;transform:perspective(900px) rotateY(24deg) rotateX(4deg) rotateZ(-7deg)}
+.hero .hc-front{left:16%;top:30%;width:80%;transform:perspective(900px) rotateY(-26deg) rotateX(5deg) rotateZ(4deg);z-index:1}
+.hero .reflect{border-radius:13px}
+.mcard{position:relative;aspect-ratio:1.586;border-radius:13px;overflow:hidden;padding:7% 7.5%;background:var(--m-bg);box-shadow:var(--m-shadow);
+  color:var(--m-ink);display:flex;flex-direction:column;justify-content:space-between}
+.mcard.brushed::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(0,0,0,0) 2px 3px)}
+.mcard::after{content:"";position:absolute;inset:-2px;pointer-events:none;mix-blend-mode:soft-light;background-size:260% 100%;background-position:120% 0;
+  background-image:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,250,235,.55) 48%,rgba(255,255,255,0) 58%)}
+.mcard>*:not(.grain){position:relative}
+.mcard .chip{width:38px;height:29px;border-radius:6px}
+.mc-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.mc-co{font:600 10px/1.2 var(--sans);letter-spacing:.32em;text-transform:uppercase}
+.mc-serif{font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.mc-name{margin:0;font:500 13px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.mc-small{margin:3px 0 0;font:400 8px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.mc-mono{font:700 22px/1 var(--display);letter-spacing:-.02em}
+.w-copy{display:flex;flex-direction:column;gap:18px;padding-top:8px}
+.w-title{margin:0;font:700 clamp(38px,11vw,46px)/1.02 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.w-title em{color:var(--gold);font-style:normal}
+.w-lede{margin:0;font-size:16px;line-height:1.55;color:var(--muted);max-width:34em}
+.w-buttons{display:flex;flex-direction:column;gap:10px;padding-top:10px}
+.w-fine{margin:0;text-align:center;font-size:12px;color:var(--faint)}
+.w-section{margin-top:56px;padding-top:44px;border-top:1px solid var(--divider);display:flex;flex-direction:column;gap:22px}
+.w-h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.finish-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding:10px 24px 26px;scrollbar-width:none}
+.finish-row::-webkit-scrollbar{display:none}
+.finish-pick{flex:0 0 236px;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;border:0;background:none;padding:0;text-align:left;color:var(--fg)}
+.finish-pick .mcard{width:236px;padding:14px 16px;transition:translate .25s}
+.finish-pick:hover .mcard{translate:0 -4px}
+.finish-pick b{display:block;font:500 15px/1.3 var(--sans)}
+.finish-pick small{display:block;margin-top:4px;font-size:13px;color:var(--faint)}
+.features{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:30px}
+.features li{display:flex;gap:16px}
+.features .n{font:600 15px/1.6 var(--sans);font-variant-numeric:tabular-nums;color:var(--gold);width:26px;flex:none}
+.features b{display:block;font:500 17px/1.35 var(--sans)}
+.features p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .hero .hc-front .float-m{animation:bob 6s ease-in-out infinite}
+  .hero .hc-back .float-m{animation:bob 6s ease-in-out -2s infinite}
+  .mcard::after{animation:sheen 7s ease-in-out infinite}
+}
+@keyframes sheen{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+.float-m{position:relative}
+/* ---------- Finish pills (My card) ---------- */
+.pill{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;
+  border:1px solid var(--border);background:transparent;color:var(--fg);font:500 13px/1 var(--sans);cursor:pointer;transition:border-color .2s,background .2s;white-space:nowrap}
+.pill:hover{border-color:var(--gold)}
+.pill[aria-checked="true"]{border-color:var(--gold);background:#1A1814}
+.finish-pills{display:flex;gap:8px;overflow-x:auto;margin:-4px -24px 0;padding:2px 24px;scrollbar-width:none}
+.finish-pills::-webkit-scrollbar{display:none}
+.pill-custom input[type=color]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+/* ---------- Credit ---------- */
+.credit{max-width:440px;margin:40px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:12.5px;color:var(--faint)}
+.credit .make{font-size:13px}
+.credit .make a{color:var(--gold);border:0}
+body:not(.is-viewer) .credit .make{display:none}
+button.wordmark{border:0;background:none;padding:0;min-height:44px;cursor:pointer}
 </style>
+
+<main class="welcome" id="welcome" aria-label="Welcome to Conex">
+  <header class="w-top">
+    <span class="wordmark"><span class="mark" aria-hidden="true"></span>CONEX</span>
+    <span class="w-by">by <a href="https://lamontdigital.vercel.app" target="_blank" rel="noopener">Lamont Digital</a></span>
+  </header>
+  <div class="hero" aria-hidden="true">
+    <div class="hc hc-back"><div class="float-m">
+      <div class="mcard" data-finish="titanium"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#cx-grain)"></rect></svg>
+        <span class="mc-serif">Maison Arden</span><div class="chip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="mc-small" style="font-size:9px;font-weight:500;letter-spacing:.2em">Camille Arden</span>
+      </div></div></div>
+    <div class="hc hc-front"><div class="float-m">
+      <div class="mcard" data-finish="gold"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#cx-grain)"></rect></svg>
+        <div class="mc-row" style="align-items:flex-start"><span class="mc-co">Lamont Digital</span><svg class="contactless" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--m-mark)" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"></path><path d="M11.8 6a8.5 8.5 0 0 1 0 12"></path><path d="M15.1 3.5a12 12 0 0 1 0 17"></path></svg></div>
+        <div class="chip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="mc-row"><div><p class="mc-name">Nate Coates</p><p class="mc-small">Founder</p></div><span class="mc-mono">LD</span></div>
+      </div>
+      <div class="reflect" data-finish-bg="gold"></div>
+    </div></div>
+  </div>
+  <section class="w-copy">
+    <p class="eyebrow">Free digital business cards</p>
+    <h1 class="w-title">The last card you'll ever <em>hand out.</em></h1>
+    <p class="w-lede">A card that looks like your brand. Share it with a scan, a text, AirDrop or a link, and update it anytime.</p>
+    <div class="w-buttons">
+      <button type="button" class="primary" id="createBtn">Create your free card</button>
+      <button type="button" class="secondary" id="seeExample">See an example card</button>
+    </div>
+    <p class="w-fine">Free · No app needed to receive a card</p>
+  </section>
+  <section class="w-section">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <p class="eyebrow">Choose your finish</p>
+      <h2 class="w-h2">Weight you can feel, even on screen.</h2>
+    </div>
+    <div class="finish-row">
+      <button type="button" class="finish-pick" data-start="gold"><div class="mcard" data-finish="gold"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#cx-grain)"></rect></svg><div class="chip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="mc-co">Your name</span></div><span><b>Gold</b><small>Brushed, engraved</small></span></button>
+      <button type="button" class="finish-pick" data-start="titanium"><div class="mcard" data-finish="titanium"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#cx-grain)"></rect></svg><div class="chip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="mc-co">Your name</span></div><span><b>Titanium</b><small>Mirror silver</small></span></button>
+      <button type="button" class="finish-pick" data-start="obsidian"><div class="mcard" data-finish="obsidian"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#cx-grain)"></rect></svg><div class="chip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="mc-co">Your name</span></div><span><b>Obsidian</b><small>Matte black, gold engraving</small></span></button>
+      <button type="button" class="finish-pick" data-start="walnut"><div class="mcard" data-finish="walnut"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#cx-grain)"></rect></svg><div class="chip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="mc-co">Your name</span></div><span><b>Walnut</b><small>Wood grain</small></span></button>
+      <button type="button" class="finish-pick" data-start="custom"><div class="mcard" data-finish="#3a6ea5"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#cx-grain)"></rect></svg><div class="chip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="mc-co">Your name</span></div><span><b>Any color</b><small>Your brand color, in metal</small></span></button>
+    </div>
+  </section>
+  <section class="w-section" style="margin-top:6px">
+    <ol class="features">
+      <li><span class="n">01</span><div><b>Looks like your brand</b><p>Four metal finishes or any color you want, with your name, title, logo-style initials and photo.</p></div></li>
+      <li><span class="n">02</span><div><b>Share it any way</b><p>Scan, text, AirDrop or a link. Nothing to download on their end.</p></div></li>
+      <li><span class="n">03</span><div><b>Lands in their contacts</b><p>One tap saves your name, number, email, website and photo to their phone.</p></div></li>
+    </ol>
+    <button type="button" class="primary" id="createBtn2">Create your free card</button>
+  </section>
+</main>
 
 <div class="wrap">
   <header class="top">
-    <span class="wordmark"><span class="mark" aria-hidden="true"></span>CONEX</span>
+    <button type="button" class="wordmark" id="homeBtn" aria-label="Conex home"><span class="mark" aria-hidden="true"></span>CONEX</button>
     <h1 id="heading">My card</h1>
     <button class="pill-btn" id="editBtn" type="button">Edit details</button>
   </header>
 
   <div class="intro owner-only">
-    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Live</p>
-    <h2 class="headline">Ready to make an <em>impression.</em></h2>
+    <p class="eyebrow"><span class="live-dot" id="liveDot" aria-hidden="true"></span><span id="introEyebrow">Live</span></p>
+    <h2 class="headline" id="introTitle">Ready to make an <em>impression.</em></h2>
   </div>
 
-  <div class="banner" id="banner"><b>This is an example.</b> Tap “Edit details” to put in your own info. It saves on this phone.</div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cx-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter></svg>
   <div class="stage" id="stage" tabindex="0" role="button" aria-label="Business card. Drag to turn it, tap to flip to the QR code.">
@@ -250,11 +372,23 @@ body.is-viewer{background:radial-gradient(85% 26% at 50% 24%,rgba(201,160,80,.20
    </div>
   </div>
   <p class="hint" id="hint">Drag to turn · tap to flip for the QR code</p>
+  <div class="finish-pills owner-only" id="finishPills" role="radiogroup" aria-label="Card finish">
+    <button type="button" class="pill" role="radio" aria-checked="false" data-finish-pill="gold"><span class="dot dot-gold"></span>Gold</button>
+    <button type="button" class="pill" role="radio" aria-checked="false" data-finish-pill="titanium"><span class="dot dot-titanium"></span>Titanium</button>
+    <button type="button" class="pill" role="radio" aria-checked="false" data-finish-pill="obsidian"><span class="dot dot-obsidian"></span>Obsidian</button>
+    <button type="button" class="pill" role="radio" aria-checked="false" data-finish-pill="walnut"><span class="dot dot-walnut"></span>Walnut</button>
+    <label class="pill pill-custom" id="pillCustomWrap" role="radio" aria-checked="false"><span class="dot dot-custom" id="pillCustomDot"></span>Any color<input type="color" id="pillCustom" value="#3a6ea5" aria-label="Pick any card color"></label>
+  </div>
 
   <section class="v-head viewer-only" aria-live="polite">
     <h2 class="v-name" id="vName"></h2>
     <p class="v-role" id="vRole"></p>
   </section>
+
+  <div class="free-cta" id="banner">
+    <button type="button" class="primary" id="createFree">Create your free card</button>
+    <p class="w-fine">Free · Takes about a minute · No app needed to receive it</p>
+  </div>
 
   <div class="actions" id="actions">
     <button class="primary" id="shareBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>Share contact (AirDrop, Text…)</button>
@@ -302,6 +436,10 @@ body.is-viewer{background:radial-gradient(85% 26% at 50% 24%,rgba(201,160,80,.20
     </div>
   </form>
 </div>
+<footer class="credit">
+  <p class="make" style="margin:0">Want a card like this? <a href="./" id="makeYours">Make yours on Conex</a></p>
+  <p style="margin:0">Conex is made by <a href="https://lamontdigital.vercel.app" target="_blank" rel="noopener">Lamont Digital</a></p>
+</footer>
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -349,16 +487,16 @@ function writeUrl(){
 const LEGACY={pine:'gold',navy:'titanium',plum:'obsidian',stone:'walnut'};
 const DROP=', 0 34px 44px -16px rgba(0,0,0,.9), 0 60px 90px -30px rgba(0,0,0,.6)';
 const FINISHES={
-  gold:{label:'Gold',swatch:'#D8B871',brushed:true,ink:'#5f471a',ts:'0 1px 0 rgba(255,243,205,.55), 0 -1px 0 rgba(60,40,10,.25)',mark:'#6b5020',glow:'rgba(201,160,80,.22)',
+  gold:{label:'Gold',swatch:'#D8B871',brushed:true,plate:false,panel:'linear-gradient(135deg,#f6e4ad,#e3c47f 55%,#f0d89a)',ink:'#5f471a',ts:'0 1px 0 rgba(255,243,205,.55), 0 -1px 0 rgba(60,40,10,.25)',mark:'#6b5020',glow:'rgba(201,160,80,.22)',
     bg:'linear-gradient(100deg,#7a5a22 0%,#b88f45 14%,#e9cd88 30%,#f6e4ad 38%,#c49a50 52%,#8f6c2c 66%,#c8a35a 82%,#8a682b 100%)',
     shadow:'inset 0 0 0 1px rgba(255,240,200,.30), inset 0 1px 0 rgba(255,246,215,.75), inset 0 -1px 0 rgba(70,48,12,.4), 0 1px 0 #6e5220, 0 2px 0 #5f461b, 0 3px 0 #503b17, 0 4px 0 #423012'+DROP},
-  titanium:{label:'Titanium',swatch:'#D3D6D9',brushed:true,ink:'#4b4f54',ts:'0 1px 0 rgba(255,255,255,.75), 0 -1px 0 rgba(0,0,0,.15)',mark:'#4b4f54',glow:'rgba(200,206,212,.14)',
+  titanium:{label:'Titanium',swatch:'#D3D6D9',brushed:true,plate:false,panel:'linear-gradient(135deg,#f4f6f8,#d9dcdf 55%,#eceef0)',ink:'#4b4f54',ts:'0 1px 0 rgba(255,255,255,.75), 0 -1px 0 rgba(0,0,0,.15)',mark:'#4b4f54',glow:'rgba(200,206,212,.14)',
     bg:'linear-gradient(110deg,#8e9296 0%,#c9ccd0 16%,#f2f4f6 30%,#b4b8bc 44%,#e7e9ec 56%,#9a9ea2 70%,#d6d9dc 86%,#8a8e92 100%)',
     shadow:'inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(0,0,0,.25), 0 1px 0 #7d8185, 0 2px 0 #6c7074, 0 3px 0 #5c6064, 0 4px 0 #4d5054'+DROP},
-  obsidian:{label:'Obsidian',swatch:'#1A1A1B',brushed:true,ink:'#D7BC82',ts:'0 1px 0 rgba(0,0,0,.7)',mark:'#C9A96E',glow:'rgba(201,169,110,.10)',
+  obsidian:{label:'Obsidian',swatch:'#1A1A1B',brushed:true,plate:true,ink:'#D7BC82',ts:'0 1px 0 rgba(0,0,0,.7)',mark:'#C9A96E',glow:'rgba(201,169,110,.10)',
     bg:'linear-gradient(105deg,#0c0c0d 0%,#1d1d1f 25%,#3a3936 38%,#1a1a1b 50%,#0e0e0f 70%,#262523 88%,#101011 100%)',
     shadow:'inset 0 0 0 1px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.22), 0 1px 0 #2e2d2b, 0 2px 0 #222120, 0 3px 0 #181817, 0 4px 0 #101010'+DROP},
-  walnut:{label:'Walnut',swatch:'#6E4528',brushed:false,ink:'#EBD1A8',ts:'0 1px 0 rgba(0,0,0,.55)',mark:'#EBD1A8',glow:'rgba(160,100,60,.20)',
+  walnut:{label:'Walnut',swatch:'#6E4528',brushed:false,plate:true,ink:'#EBD1A8',ts:'0 1px 0 rgba(0,0,0,.55)',mark:'#EBD1A8',glow:'rgba(160,100,60,.20)',
     bg:'repeating-linear-gradient(172deg,rgba(0,0,0,.14) 0px,rgba(0,0,0,.14) 2px,rgba(0,0,0,0) 2px,rgba(0,0,0,0) 7px,rgba(255,210,160,.07) 7px,rgba(255,210,160,.07) 9px,rgba(0,0,0,0) 9px,rgba(0,0,0,0) 15px),linear-gradient(105deg,#4a2c18,#7a4e2e 30%,#5b3720 55%,#845634 75%,#3e2414)',
     shadow:'inset 0 0 0 1px rgba(255,220,180,.14), inset 0 1px 0 rgba(255,220,180,.3), 0 1px 0 #3a2213, 0 2px 0 #311c10, 0 3px 0 #28170d, 0 4px 0 #20120a'+DROP}
 };
@@ -373,7 +511,7 @@ function customFinish(hex){
   const c=hexHsl(hex);if(!c)return FINISHES.gold;const h=c[0],s=c[1],L=c[2];
   const t=function(dl,ds){return 'hsl('+h+','+Math.max(0,Math.min(100,s+(ds||0)))+'%,'+Math.max(3,Math.min(96,L+dl))+'%)'};
   const light=L>=55;
-  return {label:'Custom',swatch:hex,brushed:true,
+  return {label:'Custom',swatch:hex,brushed:true,plate:!light,panel:light?'linear-gradient(135deg,'+t(26,-12)+','+t(14,-8)+' 55%,'+t(22,-10)+')':'',
     ink:light?t(-46):'hsl('+h+','+Math.min(s,45)+'%,'+Math.min(L+50,90)+'%)',
     ts:light?'0 1px 0 rgba(255,255,255,.5), 0 -1px 0 rgba(0,0,0,.18)':'0 1px 0 rgba(0,0,0,.6)',
     mark:light?t(-40):'hsl('+h+','+Math.min(s,45)+'%,'+Math.min(L+44,86)+'%)',
@@ -386,8 +524,16 @@ function finishFor(c){c=colorKey(c);return FINISHES[c]||(c.charAt(0)==='#'?custo
 function applyFinish(c){
   const f=finishFor(c),st=$('stage');
   st.style.setProperty('--m-bg',f.bg);st.style.setProperty('--m-shadow',f.shadow);st.style.setProperty('--m-ink',f.ink);
-  st.style.setProperty('--m-ts',f.ts);st.style.setProperty('--m-mark',f.mark);st.style.setProperty('--m-glow',f.glow);
+  st.style.setProperty('--m-ts',f.ts);st.style.setProperty('--m-panel',f.panel||'none');st.style.setProperty('--m-mark',f.mark);st.style.setProperty('--m-glow',f.glow);
   $('card3d').classList.toggle('brushed',!!f.brushed);
+}
+// QR as an engraving: dark modules cut into a polished patch, or holes cut through a foil plate
+function qrSvg(qr,plate){
+  const n=qr.getModuleCount(),m=2,S=n+2*m;let d='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))d+='M'+(c+m)+' '+(r+m)+'h1v1h-1z';
+  const vb='viewBox="0 0 '+S+' '+S+'" shape-rendering="crispEdges" aria-hidden="true"';
+  if(plate)return '<svg '+vb+'><defs><mask id="cx-qrm"><rect width="'+S+'" height="'+S+'" fill="#fff"></rect><path d="'+d+'" fill="#000"></path></mask></defs><rect width="'+S+'" height="'+S+'" rx="1.6" fill="currentColor" mask="url(#cx-qrm)"></rect></svg>';
+  return '<svg '+vb+'><path d="'+d+'" fill="currentColor"></path></svg>';
 }
 function initials(n){return (n||'?').split(/\s+/).filter(Boolean).map(function(w){return w[0]}).slice(0,2).join('').toUpperCase()}
 function homeIcon(){
@@ -397,7 +543,7 @@ function homeIcon(){
   const g=x.createLinearGradient(0,0,180,180);
   [[0,-18],[.3,14],[.4,22],[.55,0],[.7,-12],[1,-16]].forEach(function(p){g.addColorStop(p[0],'hsl('+hs[0]+','+hs[1]+'%,'+Math.max(4,Math.min(94,hs[2]+p[1]))+'%)')});
   x.fillStyle=g;x.fillRect(0,0,180,180);
-  x.fillStyle=f.ink;x.font='84px "Instrument Serif", Georgia, serif';x.textAlign='center';x.textBaseline='middle';
+  x.fillStyle=f.ink;x.font='700 74px -apple-system, "SF Pro Display", "Segoe UI", Roboto, sans-serif';x.textAlign='center';x.textBaseline='middle';
   x.shadowColor=hexHsl(sw)&&hs[2]>=50?'rgba(255,243,205,.55)':'rgba(0,0,0,.6)';x.shadowOffsetY=2;
   x.fillText(initials(data.name),90,96);
   let l=document.querySelector('link[rel="apple-touch-icon"]');
@@ -442,7 +588,11 @@ function render(){
   });
   if(d.photo){$('cPhoto').src=d.photo;$('cPhoto').hidden=false}else{$('cPhoto').hidden=true}
   $('cMono').hidden=!!d.photo;
-  $('banner').hidden=!isExample||viewer;
+  $('banner').hidden=!isExample||viewer||!$('form').hidden;
+  $('actions').hidden=isExample&&!viewer;
+  const ex=isExample&&!viewer;
+  $('liveDot').hidden=ex;$('heading').style.visibility=ex?'hidden':'';$('introEyebrow').textContent=ex?'Free':'Live';
+  $('introTitle').innerHTML=ex?'Your card could look like <em>this.</em>':'Ready to make an <em>impression.</em>';
   const first=(d.name||'').split(' ')[0];
   $('heading').textContent=viewer?((first||'Someone')+' shared their card with you'):'My card';
   if(viewer){
@@ -461,17 +611,18 @@ function render(){
     try{
       if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
       const qr=qrcode(0,'L');qr.addData(vcard(d,false));qr.make();
-      q.innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
+      q.innerHTML=qrSvg(qr,finishFor(d.color).plate);q.classList.toggle('plate',!!finishFor(d.color).plate);
     }catch(e){q.textContent='QR code could not be drawn.'}
   }else{q.style.color='#333';q.style.fontSize='12px';q.textContent='QR code needs an internet connection to load.'}
   // viewer: only saving makes sense
-  $('editBtn').hidden=viewer;
+  $('editBtn').hidden=viewer||isExample||!$('form').hidden;
   $('linkBtn').hidden=viewer; $('copyBtn').hidden=viewer;
   $('shareBtn').hidden=viewer||framed;
   $('saveBtn').hidden=framed;
   $('linkBtn').hidden=viewer||framed;
   if(viewer){$('saveBtn').classList.add('primary');$('saveBtn').querySelector('.qa-label').textContent='Save to Contacts'}
   document.body.classList.toggle('is-viewer',viewer);
+  syncPills();
   $('framedNote').hidden=!framed;
 }
 
@@ -514,15 +665,16 @@ function openForm(){
   if(ck.charAt(0)==='#'){$('f-custom').value=ck;setCustom(ck)}
   else{const c=$('c-'+ck);if(c)c.checked=true;$('customDot').style.background=''}
   draftPhoto=isExample?'':(data.photo||'');$('rmPhoto').hidden=!draftPhoto;$('f-photo').value='';
-  $('err').hidden=true;$('form').hidden=false;$('editBtn').hidden=true;
+  $('err').hidden=true;$('form').hidden=false;$('editBtn').hidden=true;$('banner').hidden=true;
   $('form').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function closeForm(){$('form').hidden=true;$('editBtn').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
+function closeForm(){$('form').hidden=true;$('editBtn').hidden=isExample;$('banner').hidden=!isExample;window.scrollTo({top:0,behavior:'smooth'})}
 function setCustom(v){$('c-custom').value=v;$('c-custom').checked=true;$('customDot').style.background=v}
 $('f-custom').addEventListener('input',function(){setCustom(this.value)});
 $('f-custom').addEventListener('change',function(){setCustom(this.value)});
 $('f-custom').addEventListener('click',function(){setCustom(this.value)});
 $('editBtn').addEventListener('click',openForm);
+$('createFree').addEventListener('click',openForm);
 $('cancelBtn').addEventListener('click',closeForm);
 $('rmPhoto').addEventListener('click',function(){draftPhoto='';$('rmPhoto').hidden=true;$('f-photo').value=''});
 $('f-photo').addEventListener('change',function(e){
@@ -586,8 +738,61 @@ stage.addEventListener('pointercancel',function(){release(false)});
 stage.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
 if(idle)raf=requestAnimationFrame(sway);else apply();
 
+// welcome screen
+const WKEY='conex.welcomed';
+function paintFinishes(){
+  document.querySelectorAll('[data-finish]').forEach(function(el){const f=finishFor(el.dataset.finish);
+    el.style.setProperty('--m-bg',f.bg);el.style.setProperty('--m-shadow',f.shadow.replace(/, 0 34px.*$/,', 0 20px 28px -14px rgba(0,0,0,.9)'));
+    el.style.setProperty('--m-ink',f.ink);el.style.setProperty('--m-ts',f.ts);el.style.setProperty('--m-mark',f.mark);
+    el.classList.add('eng');el.classList.toggle('brushed',!!f.brushed)});
+  document.querySelectorAll('[data-finish-bg]').forEach(function(el){el.style.setProperty('--m-bg',finishFor(el.dataset.finishBg).bg)});
+  const front=document.querySelector('.hc-front .mcard');if(front)front.style.setProperty('--m-shadow',finishFor('gold').shadow);
+}
+function showWelcome(on){
+  document.body.classList.toggle('is-welcome',on);
+  if(!on){try{localStorage.setItem(WKEY,'1')}catch(e){}}
+  window.scrollTo(0,0);
+}
+function startCreate(finish){
+  showWelcome(false);openForm();
+  if(!finish)return;
+  if(finish==='custom'){setCustom($('f-custom').value)}else{const r=$('c-'+finish);if(r)r.checked=true}
+}
+$('createBtn').addEventListener('click',function(){startCreate()});
+$('createBtn2').addEventListener('click',function(){startCreate()});
+$('seeExample').addEventListener('click',function(){showWelcome(false)});
+document.querySelectorAll('.finish-pick').forEach(function(b){b.addEventListener('click',function(){startCreate(b.dataset.start)})});
+$('homeBtn').addEventListener('click',function(){
+  if(viewer){location.href=location.pathname;return}
+  if(!$('form').hidden)closeForm();
+  showWelcome(true);
+});
+
+// finish pills on My card: change the finish right away (saved unless it's the example card)
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(data))}catch(err){
+    try{localStorage.setItem(KEY,JSON.stringify(Object.assign({},data,{photo:''})))}catch(e2){}
+  }
+}
+function setFinish(c){
+  data.color=c;
+  if(!isExample){data.u=Date.now();persist();writeUrl();homeIcon()}
+  render();
+}
+function syncPills(){
+  const ck=colorKey(data.color),custom=ck.charAt(0)==='#';
+  document.querySelectorAll('[data-finish-pill]').forEach(function(p){p.setAttribute('aria-checked',String(p.dataset.finishPill===ck))});
+  $('pillCustomWrap').setAttribute('aria-checked',String(custom));
+  $('pillCustomDot').style.background=custom?ck:'';
+  if(custom)$('pillCustom').value=ck;
+}
+document.querySelectorAll('[data-finish-pill]').forEach(function(p){p.addEventListener('click',function(){setFinish(p.dataset.finishPill)})});
+$('pillCustom').addEventListener('input',function(){setFinish(this.value)});
+
+paintFinishes();
 render();
 if(!framed){writeUrl();homeIcon()}
+if(!viewer&&isExample){let seen=false;try{seen=localStorage.getItem(WKEY)==='1'}catch(e){}if(!seen)showWelcome(true)}
 })();
 </script>
 
