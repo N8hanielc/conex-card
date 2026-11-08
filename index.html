@@ -212,9 +212,44 @@ function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='='
 if(location.hash.indexOf('#c=')===0){
   try{data=JSON.parse(b64d(location.hash.slice(3)));data.photo='';viewer=true}catch(e){}
 }
+// Owner's card also lives in the address (?me=…) so "Add to Home Screen" carries it into the app,
+// which has its own separate storage on iPhone. Whichever copy is newer wins.
+let fromUrl=null;
+try{const m=new URLSearchParams(location.search).get('me');if(m)fromUrl=JSON.parse(b64d(m))}catch(e){}
 if(!data){
-  try{const raw=localStorage.getItem(KEY);if(raw)data=JSON.parse(raw)}catch(e){}
+  let stored=null;
+  try{const raw=localStorage.getItem(KEY);if(raw)stored=JSON.parse(raw)}catch(e){}
+  if(stored&&fromUrl)data=(fromUrl.u||0)>(stored.u||0)?fromUrl:stored;
+  else data=stored||fromUrl;
+  if(data&&data!==stored){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
   if(!data){data=Object.assign({},EXAMPLE);isExample=true}
+}
+function smallPhoto(src,cb){
+  if(!src){cb('');return}
+  const img=new Image();img.onload=function(){const cv=document.createElement('canvas');cv.width=cv.height=96;
+    cv.getContext('2d').drawImage(img,0,0,96,96);cb(cv.toDataURL('image/jpeg',.7))};img.onerror=function(){cb('')};img.src=src;
+}
+function writeUrl(){
+  if(viewer||isExample)return;
+  smallPhoto(data.photo,function(p){
+    const d=Object.assign({},data,{photo:p});
+    try{history.replaceState(null,'',location.pathname+'?me='+b64e(JSON.stringify(d)))}catch(e){}
+  });
+}
+const COLORS={pine:['#1F3B33','#C9A86A'],navy:['#1B2333','#8FB3D9'],plum:['#3A2234','#D9A3BA'],stone:['#E9EBE4','#4F6B5B']};
+function homeIcon(){
+  if(viewer||isExample)return;
+  const c=COLORS[data.color]||COLORS.pine,cv=document.createElement('canvas');cv.width=cv.height=180;
+  const x=cv.getContext('2d');x.fillStyle=c[0];x.fillRect(0,0,180,180);
+  x.strokeStyle=c[1];x.globalAlpha=.4;x.lineWidth=2;x.beginPath();x.arc(150,160,95,0,Math.PI*2);x.stroke();x.globalAlpha=1;
+  x.fillStyle=c[1];x.font='72px "Young Serif", Georgia, serif';x.textAlign='center';x.textBaseline='middle';
+  x.fillText((data.name||'?').split(/\s+/).filter(Boolean).map(function(w){return w[0]}).slice(0,2).join('').toUpperCase(),90,96);
+  let l=document.querySelector('link[rel="apple-touch-icon"]');
+  if(!l){l=document.createElement('link');l.rel='apple-touch-icon';document.head.appendChild(l)}
+  l.href=cv.toDataURL('image/png');
+  let m=document.querySelector('meta[name="apple-mobile-web-app-title"]');
+  if(!m){m=document.createElement('meta');m.name='apple-mobile-web-app-title';document.head.appendChild(m)}
+  m.content=(data.name||'My Card').split(' ')[0]+"'s Card";
 }
 
 function esc(v){return String(v||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1')}
@@ -268,7 +303,7 @@ function render(){
   $('framedNote').hidden=!framed;
 }
 
-let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2200)}
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},m.length>30?4500:2200)}
 function fileName(){return ((data.name||'contact').replace(/[^\w\s-]/g,'').trim()||'contact')+'.vcf'}
 function cardLink(){const d=Object.assign({},data);delete d.photo;return location.origin+location.pathname+'#c='+b64e(JSON.stringify(d))}
 function details(){const d=data;return [d.name,[d.title,d.company].filter(Boolean).join(', '),d.phone,d.email,d.website,d.address].filter(Boolean).join('\n')}
@@ -325,11 +360,13 @@ $('form').addEventListener('submit',function(e){
   const d={};FIELDS.forEach(function(f){d[f]=$('f-'+f).value.trim()});
   if(!d.name){$('err').hidden=false;$('f-name').focus();return}
   const c=document.querySelector('input[name=color]:checked');d.color=c?c.value:'pine';d.photo=draftPhoto;
+  d.u=Date.now();
   data=d;isExample=false;
   try{localStorage.setItem(KEY,JSON.stringify(d))}catch(err){
     try{const n=Object.assign({},d,{photo:''});localStorage.setItem(KEY,JSON.stringify(n))}catch(e2){}
   }
-  render();closeForm();toast('Card saved');
+  render();writeUrl();homeIcon();closeForm();
+  toast(window.navigator.standalone?'Card saved':'Saved. Now tap Share → Add to Home Screen');
 });
 
 // 3D card: idle sway, drag to turn, tap to flip, snaps to a face on release
@@ -367,6 +404,7 @@ stage.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.
 if(idle)raf=requestAnimationFrame(sway);else apply();
 
 render();
+if(!framed){writeUrl();homeIcon()}
 })();
 </script>
 
