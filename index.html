@@ -335,6 +335,22 @@ body:not(.is-loading) #loadMsg,body:not(.is-missing) #notFound{display:none}
 #loadMsg{padding:96px 0;text-align:center;color:var(--faint);font-size:14px}
 .notfound{padding:40px 0 8px;display:flex;flex-direction:column;gap:16px}
 .notfound p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
+/* ---------- Home Screen guide ---------- */
+.hs{border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,#131416,var(--surface-2));padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.hs-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:hs}
+.hs-steps li{counter-increment:hs;position:relative;padding-left:40px;font-size:15px;line-height:1.55;color:var(--fg);min-height:28px}
+.hs-steps li::before{content:counter(hs);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;
+  background:var(--accent-fill);color:var(--on-gold);font:700 13px/28px var(--sans);text-align:center;font-variant-numeric:tabular-nums}
+.hs-sub{display:block;margin-top:2px;font-size:13px;color:var(--faint)}
+.key{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border:1px solid var(--border-2);border-radius:8px;background:var(--surface);
+  font-weight:600;font-size:14px;white-space:nowrap;vertical-align:baseline}
+.key .ic{color:var(--gold)}
+.hs-note{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted);border-left:2px solid var(--border-2);padding-left:12px}
+.hs-note .ic{vertical-align:-3px}
+.w-auth{display:flex;gap:8px;flex:none}
+.pill-solid{background:var(--accent-fill);color:var(--on-gold);border:0;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.pill-solid:hover{filter:brightness(1.05)}
+@media (max-width:350px){.w-auth .pill-btn{padding:0 12px}}
 </style>
 
 <div id="splash" role="button" aria-label="Conex. Tap to continue"><div class="logo"></div></div>
@@ -350,7 +366,7 @@ body:not(.is-loading) #loadMsg,body:not(.is-missing) #notFound{display:none}
       <span class="wordmark"><span class="mark" aria-hidden="true"></span>CONEX</span>
       <span class="w-by">by <a href="https://lamontdigital.vercel.app" target="_blank" rel="noopener">Lamont Digital</a></span>
     </div>
-    <button type="button" class="pill-btn" id="wSignIn" hidden>Sign in</button>
+    <div class="w-auth"><button type="button" class="pill-btn" id="wSignIn" hidden>Sign in</button><button type="button" class="pill-btn pill-solid" id="wSignUp" hidden>Sign up</button></div>
   </header>
   <div class="hero" aria-hidden="true">
     <div class="hc hc-back"><div class="float-m">
@@ -489,6 +505,29 @@ body:not(.is-loading) #loadMsg,body:not(.is-missing) #notFound{display:none}
       <button class="qa" id="copyBtn" type="button"><span class="qa-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></span><span class="qa-label">Copy details</span></button>
     </div>
   </div>
+  <section class="hs owner-only" id="hsGuide" hidden aria-labelledby="hsH">
+    <p class="eyebrow">Next step</p>
+    <h3 class="acct-h" id="hsH">Put your card on your Home Screen</h3>
+    <p class="acct-p">It opens like an app, so your card is one tap away when you meet someone.</p>
+    <div class="tabs" role="tablist" aria-label="Your phone">
+      <button type="button" role="tab" id="hsTabIos" aria-selected="true" aria-controls="hsIos">iPhone</button>
+      <button type="button" role="tab" id="hsTabAnd" aria-selected="false" aria-controls="hsAnd">Android</button>
+    </div>
+    <p class="hs-note" id="hsInApp" hidden>You're in another app's browser, which can't add to your Home Screen. Tap its <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2" fill="currentColor"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle><circle cx="19" cy="12" r="1.2" fill="currentColor"></circle></svg> or <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg> menu and choose <b>Open in Safari</b> (or Chrome) first.</p>
+    <ol class="hs-steps" id="hsIos">
+      <li>In Safari, tap <span class="key"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2" fill="currentColor"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle><circle cx="19" cy="12" r="1.2" fill="currentColor"></circle></svg></span> next to the address bar. <span class="hs-sub">See <span class="key"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg></span> instead? Tap it and skip to step 3.</span></li>
+      <li>Tap <span class="key"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg> Share</span>.</li>
+      <li>Scroll down and tap <span class="key"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M12 8v8"></path><path d="M8 12h8"></path></svg> Add to Home Screen</span>.</li>
+      <li>Leave <b>Open as Web App</b> on, then tap <b>Add</b>.</li>
+    </ol>
+    <ol class="hs-steps" id="hsAnd" hidden>
+      <li>In Chrome, tap <span class="key"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.2" fill="currentColor"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle><circle cx="12" cy="19" r="1.2" fill="currentColor"></circle></svg></span> in the top-right corner.</li>
+      <li>Tap <span class="key"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M12 8v8"></path><path d="M8 12h8"></path></svg> Add to Home screen</span>. <span class="hs-sub">Some phones say <b>Install app</b>.</span></li>
+      <li>Tap <b>Add</b> or <b>Install</b>.</li>
+    </ol>
+    <p class="hs-note" id="hsSignNote" hidden>Your card is saved to your account. Open the new Home Screen app and sign in once with your password. iPhone keeps Home Screen apps separate from Safari.</p>
+    <button type="button" class="secondary" id="hsDone">Done, it's on my Home Screen</button>
+  </section>
   <section class="acct owner-only" id="acct" hidden aria-labelledby="acctH">
     <div id="acctClaim">
       <p class="eyebrow">Your link</p>
@@ -563,7 +602,8 @@ body:not(.is-loading) #loadMsg,body:not(.is-missing) #notFound{display:none}
     <form id="fPass" hidden novalidate>
       <label>Email<input type="email" id="a-email2" autocomplete="email" inputmode="email" autocapitalize="none"></label>
       <label>Password<input type="password" id="a-pass" autocomplete="current-password"></label>
-      <div class="two-btn"><button class="primary" type="submit" id="a-signin">Sign in</button><button class="secondary" type="button" id="a-signup">Create account</button></div>
+      <p class="hs-sub" id="passHint" hidden style="margin:-6px 0 0">At least 6 characters.</p>
+      <button class="primary" type="submit" id="a-signin">Sign in</button>
       <button type="button" class="link-btn" id="a-forgot" style="align-self:center">Forgot password?</button>
     </form>
     <form id="fNew" hidden novalidate>
@@ -572,6 +612,7 @@ body:not(.is-loading) #loadMsg,body:not(.is-missing) #notFound{display:none}
       <button class="primary" type="submit" id="a-savepass">Save new password</button>
     </form>
     <p class="a-msg" id="aMsg" role="status"></p>
+    <button type="button" class="link-btn" id="authSwitch" style="align-self:center">New to Conex? Create an account</button>
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -764,6 +805,7 @@ function render(){
   syncPills();
   $('framedNote').hidden=!framed;
   renderAcct();
+  if(typeof renderHs==='function')renderHs();
 }
 
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},m.length>30?4500:2200)}
@@ -836,7 +878,7 @@ $('form').addEventListener('submit',function(e){
     try{const n=Object.assign({},d,{photo:''});localStorage.setItem(KEY,JSON.stringify(n))}catch(e2){}
   }
   render();writeUrl();homeIcon();closeForm();afterSave();
-  toast(window.navigator.standalone?'Card saved':'Saved. Now tap Share → Add to Home Screen');
+  toast('Card saved');
 });
 
 // 3D card: idle sway, drag to turn, tap to flip, snaps to a face on release
@@ -950,7 +992,7 @@ function uid(){return session&&session.user&&session.user.id}
 function slugMsg(t,kind){const m=$('slugMsg');m.textContent=t||'';m.className='slug-msg'+(kind?' '+kind:'')}
 
 function renderAcct(){
-  $('wSignIn').hidden=!sb;$('exSignIn').hidden=!sb||!!session;
+  $('wSignIn').hidden=!sb;$('wSignUp').hidden=!sb||!!session;$('exSignIn').hidden=!sb||!!session;
   $('wSignIn').textContent=session?'My card':'Sign in';
   const a=$('acct');
   if(!sb||viewer||isExample){a.hidden=true;return}
@@ -1058,9 +1100,20 @@ function setTab(which){
   $('tabLink').setAttribute('aria-selected',String(link));$('tabPass').setAttribute('aria-selected',String(pass));
   aMsg('');
 }
-function openAuth(mode,title,sub){
-  $('authTitle').textContent=title||'Sign in to Conex';
-  $('authSub').textContent=sub||"Your card saves to your account, so it's there on any phone.";
+let authMode='in';
+function setAuthMode(m,title,sub){
+  authMode=m;const up=m==='up';
+  $('authTitle').textContent=title||(up?'Create your Conex account':'Sign in to Conex');
+  $('authSub').textContent=sub||(up?'Free. Your card saves to your account, so it\'s there on any phone.':"Welcome back. Your card is saved to your account.");
+  $('a-sendlink').textContent=up?'Email me a sign-up link':'Email me a sign-in link';
+  $('a-signin').textContent=up?'Create account':'Sign in';
+  $('a-pass').setAttribute('autocomplete',up?'new-password':'current-password');
+  $('passHint').hidden=!up;$('a-forgot').hidden=up;
+  $('authSwitch').textContent=up?'Already have an account? Sign in':'New to Conex? Create an account';
+  aMsg('');
+}
+function openAuth(mode,title,sub,am){
+  setAuthMode(am||'in',title,sub);$('authSwitch').hidden=mode==='new';
   setTab(mode||'link');$('authSheet').hidden=false;
   setTimeout(function(){const f=mode==='new'?$('a-newpass'):mode==='pass'?$('a-email2'):$('a-email1');try{f.focus()}catch(e){}},50);
 }
@@ -1087,26 +1140,29 @@ $('fLink').addEventListener('submit',function(e){e.preventDefault();
   busy($('a-sendlink'),async function(){
     const r=await sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:redirectTo}});
     if(r.error)throw r.error;
-    aMsg('Check your email. Tap the link we sent to '+email+' to sign in.','ok');
+    aMsg('Check your email. Tap the link we sent to '+email+' to '+(authMode==='up'?'finish signing up.':'sign in.'),'ok');
   });
 });
 $('fPass').addEventListener('submit',function(e){e.preventDefault();
   const email=$('a-email2').value.trim(),pw=$('a-pass').value;
   if(!emailOk(email)){aMsg('Enter a valid email address.','bad');return}
+  if(authMode==='up'){signUp(email,pw);return}
   if(!pw){aMsg('Enter your password.','bad');return}
   busy($('a-signin'),async function(){
     const r=await sb.auth.signInWithPassword({email:email,password:pw});if(r.error)throw r.error;
   });
 });
-$('a-signup').addEventListener('click',function(){
-  const email=$('a-email2').value.trim(),pw=$('a-pass').value;
-  if(!emailOk(email)){aMsg('Enter a valid email address.','bad');return}
+$('authSwitch').addEventListener('click',function(){
+  const keepTitle=$('authTitle').textContent==='Save your card';
+  setAuthMode(authMode==='up'?'in':'up',keepTitle?'Save your card':'',keepTitle?$('authSub').textContent:'');
+});
+function signUp(email,pw){
   if(pw.length<6){aMsg('Use a password with at least 6 characters.','bad');return}
-  busy($('a-signup'),async function(){
+  busy($('a-signin'),async function(){
     const r=await sb.auth.signUp({email:email,password:pw,options:{emailRedirectTo:redirectTo}});if(r.error)throw r.error;
     if(!r.data||!r.data.session)aMsg('Almost done. Check your email to confirm your account, then sign in.','ok');
   });
-});
+}
 $('a-forgot').addEventListener('click',function(){
   const email=$('a-email2').value.trim();if(!emailOk(email)){aMsg('Enter your email above first.','bad');return}
   busy($('a-forgot'),async function(){
@@ -1126,12 +1182,13 @@ $('fNew').addEventListener('submit',function(e){e.preventDefault();
 $('slugInput').addEventListener('input',checkSlug);
 $('claimBtn').addEventListener('click',function(){
   const v=$('slugInput').value;const prob=slugProblem(v);if(prob){slugMsg(prob,'bad');return}
-  if(!session){ls(PEND_KEY,v);openAuth('link','Save your card','Sign in and your card is saved with the link '+host+'/'+v+'.');return}
+  if(!session){ls(PEND_KEY,v);openAuth('link','Save your card','Create a free account and your card is saved with the link '+host+'/'+v+'.','up');return}
   claim(v);
 });
 $('acctSignIn').addEventListener('click',function(){openAuth('link')});
 $('exSignIn').addEventListener('click',function(){openAuth('link')});
 $('wSignIn').addEventListener('click',function(){if(session){showWelcome(false);return}openAuth('link')});
+$('wSignUp').addEventListener('click',function(){openAuth('link','','','up')});
 $('copyLinkBtn').addEventListener('click',function(){copy(shortUrl(myCard.slug),'Link copied')});
 $('changeSlugBtn').addEventListener('click',function(){editingSlug=true;$('slugInput').value='';renderAcct();$('slugInput').focus()});
 $('signOutBtn').addEventListener('click',async function(){
@@ -1162,6 +1219,26 @@ if(sb){sb.auth.onAuthStateChange(function(ev,sess){
   },0);
 })}
 
+// ---- Home Screen guide ----
+const UA=navigator.userAgent||'';
+const isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/.test(UA);
+const inAppBrowser=/FBAN|FBAV|Instagram|LinkedInApp|Snapchat|TikTok|musical_ly|Line\/|GSA\//.test(UA);
+const standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+let hsTab=isAndroid?'and':'ios';
+function setHsTab(t){hsTab=t;$('hsIos').hidden=t!=='ios';$('hsAnd').hidden=t!=='and';
+  $('hsTabIos').setAttribute('aria-selected',String(t==='ios'));$('hsTabAnd').setAttribute('aria-selected',String(t==='and'));renderHs()}
+function renderHs(){
+  const show=!viewer&&!isExample&&!standalone&&ls('conex.hsDone')!=='1';
+  $('hsGuide').hidden=!show;if(!show)return;
+  $('hsInApp').hidden=!inAppBrowser;
+  $('hsSignNote').hidden=!(session&&myCard&&hsTab==='ios');
+}
+$('hsTabIos').addEventListener('click',function(){setHsTab('ios')});
+$('hsTabAnd').addEventListener('click',function(){setHsTab('and')});
+$('hsDone').addEventListener('click',function(){ls('conex.hsDone','1');renderHs();toast('Nice. Open Conex from your Home Screen anytime.')});
+
+setHsTab(hsTab);
 paintFinishes();
 if(slugMode)loadSlug();else render();
 if(!framed){writeUrl();homeIcon()}
