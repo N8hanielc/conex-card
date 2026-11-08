@@ -288,19 +288,69 @@ button.wordmark{border:0;background:none;padding:0;min-height:44px;cursor:pointe
 .primary,.qa.primary{background:var(--accent-fill);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.18)}
 .primary:hover,.qa.primary:hover{background:var(--accent-fill);filter:brightness(1.05)}
 .headline em,.w-title em{background:var(--accent-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ---------- Accounts ---------- */
+.w-brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+.acct{border:1px solid var(--divider);border-radius:18px;background:var(--surface-2);padding:20px 18px}
+#acctClaim,#acctOwned{display:flex;flex-direction:column;gap:12px}
+.acct-h{margin:0;font:700 20px/1.15 var(--display);letter-spacing:-.02em}
+.acct-p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.slug-field{display:flex;align-items:center;height:52px;border:1px solid var(--border);border-radius:14px;background:var(--bg);padding:0 14px;cursor:text;transition:border-color .2s}
+.slug-field:focus-within{border-color:var(--gold)}
+.slug-pre{color:var(--faint);font-size:16px;white-space:nowrap}
+.slug-field input{flex:1;min-width:0;border:0;background:none;color:var(--fg);font:500 16px var(--sans);outline:none;height:100%;padding:0}
+.slug-msg{margin:-4px 0 0;font-size:13px;min-height:18px;color:var(--faint)}
+.slug-msg.ok,.a-msg.ok{color:#7FD1A1}.slug-msg.bad,.a-msg.bad{color:#E5786D}
+.link-btn{border:0;background:none;color:var(--muted);font:500 14px var(--sans);min-height:44px;padding:0 4px;text-decoration:underline;
+  text-underline-offset:3px;text-decoration-color:var(--border-2);cursor:pointer}
+.link-btn:hover{color:var(--fg)}
+#acctSignIn{align-self:center}
+.owned-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--border);border-radius:14px;padding:6px 6px 6px 16px;background:var(--bg)}
+.owned-url{font:600 16px var(--sans);overflow-wrap:anywhere;min-width:0;user-select:text;-webkit-user-select:text}
+.owned-actions{display:flex;justify-content:space-between;gap:12px}
+button:disabled{opacity:.55;cursor:default}
+.sheet-back{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:20px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
+  display:flex;flex-direction:column;gap:16px}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}}
+@keyframes sheetUp{from{translate:0 40px;opacity:0}to{translate:0 0;opacity:1}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet-head h2{margin:0;font:700 22px/1.1 var(--display);letter-spacing:-.02em}
+.sheet-sub{margin:-8px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.sheet-x{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--border);background:none;color:var(--fg);font-size:22px;line-height:1}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:4px}
+.tabs button{min-height:40px;border:0;border-radius:10px;background:none;color:var(--muted);font:600 14px var(--sans)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 0 0 1px var(--border)}
+.two-btn{display:flex;gap:10px}.two-btn>*{flex:1}
+.a-msg{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.a-msg:empty{display:none}
+input[type=password]{font:400 16px var(--sans);letter-spacing:0;text-transform:none;color:var(--fg);background:var(--bg);
+  border:1px solid var(--border);border-radius:12px;height:48px;padding:0 14px;width:100%;transition:border-color .2s}
+input[type=password]:focus{border-color:var(--gold);outline:none}
+#fNew p{margin:0;color:var(--muted);font-size:14px}
+/* card pages: conex.cards/name */
+body.is-loading .wrap>*:not(.top):not(#loadMsg),body.is-missing .wrap>*:not(.top):not(#notFound){display:none!important}
+body:not(.is-loading) #loadMsg,body:not(.is-missing) #notFound{display:none}
+#loadMsg{padding:96px 0;text-align:center;color:var(--faint);font-size:14px}
+.notfound{padding:40px 0 8px;display:flex;flex-direction:column;gap:16px}
+.notfound p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
 </style>
 
 <div id="splash" role="button" aria-label="Conex. Tap to continue"><div class="logo"></div></div>
 <script>(function(){var s=document.getElementById('splash');if(!s)return;
-  if(location.hash.indexOf('#c=')===0||window.CONEX_NO_SPLASH){s.remove();return}
+  if(location.hash.indexOf('#c=')===0||/^\/[^\/.]+\/?$/.test(location.pathname)||window.CONEX_NO_SPLASH){s.remove();return}
   var de=document.documentElement;de.style.overflow='hidden';
   function done(){if(!s.isConnected||s.classList.contains('out'))return;s.classList.add('out');de.style.overflow='';setTimeout(function(){s.remove()},650)}
   var t=setTimeout(done,5000);s.addEventListener('click',function(){clearTimeout(t);done()});
 })();</script>
 <main class="welcome" id="welcome" aria-label="Welcome to Conex">
   <header class="w-top">
-    <span class="wordmark"><span class="mark" aria-hidden="true"></span>CONEX</span>
-    <span class="w-by">by <a href="https://lamontdigital.vercel.app" target="_blank" rel="noopener">Lamont Digital</a></span>
+    <div class="w-brand">
+      <span class="wordmark"><span class="mark" aria-hidden="true"></span>CONEX</span>
+      <span class="w-by">by <a href="https://lamontdigital.vercel.app" target="_blank" rel="noopener">Lamont Digital</a></span>
+    </div>
+    <button type="button" class="pill-btn" id="wSignIn" hidden>Sign in</button>
   </header>
   <div class="hero" aria-hidden="true">
     <div class="hc hc-back"><div class="float-m">
@@ -355,6 +405,13 @@ button.wordmark{border:0;background:none;padding:0;min-height:44px;cursor:pointe
     <h1 id="heading">My card</h1>
     <button class="pill-btn" id="editBtn" type="button">Edit details</button>
   </header>
+
+  <p id="loadMsg" role="status">Loading card…</p>
+  <section class="notfound" id="notFound">
+    <h2 class="headline">No card here <em>yet.</em></h2>
+    <p>Nobody has claimed <b id="nfSlug"></b>. It could be yours.</p>
+    <a class="primary" href="/" style="text-decoration:none">Create your free card</a>
+  </section>
 
   <div class="intro owner-only">
     <p class="eyebrow"><span class="live-dot" id="liveDot" aria-hidden="true"></span><span id="introEyebrow">Live</span></p>
@@ -421,6 +478,7 @@ button.wordmark{border:0;background:none;padding:0;min-height:44px;cursor:pointe
   <div class="free-cta" id="banner">
     <button type="button" class="primary" id="createFree">Create your free card</button>
     <p class="w-fine">Free · Takes about a minute · No app needed to receive it</p>
+    <button type="button" class="link-btn" id="exSignIn" hidden style="align-self:center">Already have a card? Sign in</button>
   </div>
 
   <div class="actions" id="actions">
@@ -431,6 +489,23 @@ button.wordmark{border:0;background:none;padding:0;min-height:44px;cursor:pointe
       <button class="qa" id="copyBtn" type="button"><span class="qa-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></span><span class="qa-label">Copy details</span></button>
     </div>
   </div>
+  <section class="acct owner-only" id="acct" hidden aria-labelledby="acctH">
+    <div id="acctClaim">
+      <p class="eyebrow">Your link</p>
+      <h3 class="acct-h" id="acctH">Get your own Conex link</h3>
+      <p class="acct-p" id="acctLead">Sign in to save your card to your account and share a short link.</p>
+      <label class="slug-field" for="slugInput"><span class="slug-pre" id="slugPre">conex.cards/</span><input id="slugInput" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="32" aria-describedby="slugMsg"></label>
+      <p class="slug-msg" id="slugMsg" role="status"></p>
+      <button type="button" class="primary" id="claimBtn">Save &amp; claim my link</button>
+      <button type="button" class="link-btn" id="acctSignIn">Already have an account? Sign in</button>
+    </div>
+    <div id="acctOwned" hidden>
+      <p class="eyebrow">Your link</p>
+      <div class="owned-row"><span class="owned-url" id="ownedUrl"></span><button type="button" class="pill-btn" id="copyLinkBtn">Copy</button></div>
+      <p class="acct-p" id="acctWho"></p>
+      <div class="owned-actions"><button type="button" class="link-btn" id="changeSlugBtn">Change link</button><button type="button" class="link-btn" id="signOutBtn">Sign out</button></div>
+    </div>
+  </section>
   <section class="v-list viewer-only" id="vList" aria-label="Contact details"></section>
   <p class="note" id="framedNote" hidden>Preview mode: AirDrop, text sharing and “Save to Contacts” turn on once this page is hosted at its own web address. The QR code works right now.</p>
 
@@ -473,9 +548,37 @@ button.wordmark{border:0;background:none;padding:0;min-height:44px;cursor:pointe
   <p class="make" style="margin:0">Want a card like this? <a href="./" id="makeYours">Make yours on Conex</a></p>
   <p style="margin:0">Conex is made by <a href="https://lamontdigital.vercel.app" target="_blank" rel="noopener">Lamont Digital</a></p>
 </footer>
+<div class="sheet-back" id="authSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="sheet-head"><h2 id="authTitle">Sign in to Conex</h2><button type="button" class="sheet-x" id="authClose" aria-label="Close">×</button></div>
+    <p class="sheet-sub" id="authSub">Your card saves to your account, so it's there on any phone.</p>
+    <div class="tabs" role="tablist" id="authTabs">
+      <button type="button" role="tab" id="tabLink" aria-selected="true" aria-controls="fLink">Email link</button>
+      <button type="button" role="tab" id="tabPass" aria-selected="false" aria-controls="fPass">Password</button>
+    </div>
+    <form id="fLink" novalidate>
+      <label>Email<input type="email" id="a-email1" autocomplete="email" inputmode="email" autocapitalize="none"></label>
+      <button class="primary" type="submit" id="a-sendlink">Email me a sign-in link</button>
+    </form>
+    <form id="fPass" hidden novalidate>
+      <label>Email<input type="email" id="a-email2" autocomplete="email" inputmode="email" autocapitalize="none"></label>
+      <label>Password<input type="password" id="a-pass" autocomplete="current-password"></label>
+      <div class="two-btn"><button class="primary" type="submit" id="a-signin">Sign in</button><button class="secondary" type="button" id="a-signup">Create account</button></div>
+      <button type="button" class="link-btn" id="a-forgot" style="align-self:center">Forgot password?</button>
+    </form>
+    <form id="fNew" hidden novalidate>
+      <p>Choose a new password for your account.</p>
+      <label>New password<input type="password" id="a-newpass" autocomplete="new-password"></label>
+      <button class="primary" type="submit" id="a-savepass">Save new password</button>
+    </form>
+    <p class="a-msg" id="aMsg" role="status"></p>
+  </div>
+</div>
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
+<script>if(!window.supabase)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
 (function(){
 const KEY='pocketcard.v1';
@@ -486,6 +589,19 @@ const $=id=>document.getElementById(id);
 let framed=true; try{framed=window.self!==window.top}catch(e){framed=true}
 
 let data, isExample=false, viewer=false, draftPhoto='';
+
+// ---- Accounts: paste your Supabase project URL and anon key (Supabase → Project Settings → API) ----
+const CONEX_SUPABASE_URL='https://dtvnzufdrrlbffsgnvwy.supabase.co';
+const CONEX_SUPABASE_ANON_KEY='sb_publishable_zRCc1efsRNmhiDcykxCaqw_icX1OM11';
+const cfg=window.CONEX_CONFIG||{url:CONEX_SUPABASE_URL,key:CONEX_SUPABASE_ANON_KEY};
+let sb=null;
+try{if(cfg.url&&cfg.key&&window.supabase)sb=window.supabase.createClient(cfg.url,cfg.key)}catch(e){sb=null}
+const RESERVED=['app','api','admin','login','signin','signup','logout','account','settings','help','support','about','terms','privacy','welcome','www','me','new','edit','index','assets','static','cards','conex'];
+// conex.cards/<slug> opens that person's card
+const pathSlug=framed?'':(function(){let p='';try{p=decodeURIComponent(location.pathname)}catch(e){}p=p.replace(/^\/+|\/+$/g,'').toLowerCase();
+  return (!p||p==='index.html'||p.indexOf('/')>=0||p.indexOf('.')>=0)?'':p})();
+let slugMode=false;
+if(pathSlug){slugMode=true;viewer=true;data={name:'',color:'titanium'};document.body.classList.add('is-viewer','is-loading')}
 
 // recipient mode: card data carried in the link
 function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -633,7 +749,7 @@ function render(){
   if(window.qrcode){
     try{
       if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
-      const qr=qrcode(0,'L');qr.addData(vcard(d,false));qr.make();
+      const qr=qrcode(0,'L');qr.addData(shareSlug()?shortUrl(shareSlug()):vcard(d,false));qr.make();
       q.innerHTML=qrSvg(qr,finishFor(d.color).plate);q.classList.toggle('plate',!!finishFor(d.color).plate);
     }catch(e){q.textContent='QR code could not be drawn.'}
   }else{q.style.color='#333';q.style.fontSize='12px';q.textContent='QR code needs an internet connection to load.'}
@@ -647,11 +763,12 @@ function render(){
   document.body.classList.toggle('is-viewer',viewer);
   syncPills();
   $('framedNote').hidden=!framed;
+  renderAcct();
 }
 
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},m.length>30?4500:2200)}
 function fileName(){return ((data.name||'contact').replace(/[^\w\s-]/g,'').trim()||'contact')+'.vcf'}
-function cardLink(){const d=Object.assign({},data);delete d.photo;return location.origin+location.pathname+'#c='+b64e(JSON.stringify(d))}
+function cardLink(){if(!viewer&&myCard)return shortUrl(myCard.slug);const d=Object.assign({},data);delete d.photo;return location.origin+location.pathname+'#c='+b64e(JSON.stringify(d))}
 function details(){const d=data;return [d.name,[d.title,d.company].filter(Boolean).join(', '),d.phone,d.email,d.website,d.address].filter(Boolean).join('\n')}
 function copy(text,msg){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(msg)},function(){fallbackCopy(text,msg)})}
@@ -718,7 +835,7 @@ $('form').addEventListener('submit',function(e){
   try{localStorage.setItem(KEY,JSON.stringify(d))}catch(err){
     try{const n=Object.assign({},d,{photo:''});localStorage.setItem(KEY,JSON.stringify(n))}catch(e2){}
   }
-  render();writeUrl();homeIcon();closeForm();
+  render();writeUrl();homeIcon();closeForm();afterSave();
   toast(window.navigator.standalone?'Card saved':'Saved. Now tap Share → Add to Home Screen');
 });
 
@@ -786,7 +903,7 @@ $('createBtn2').addEventListener('click',function(){startCreate()});
 $('seeExample').addEventListener('click',function(){showWelcome(false)});
 document.querySelectorAll('.finish-pick').forEach(function(b){b.addEventListener('click',function(){startCreate(b.dataset.start)})});
 $('homeBtn').addEventListener('click',function(){
-  if(viewer){location.href=location.pathname;return}
+  if(viewer){location.href='/';return}
   if(!$('form').hidden)closeForm();
   showWelcome(true);
 });
@@ -799,7 +916,7 @@ function persist(){
 }
 function setFinish(c){
   data.color=c;
-  if(!isExample){data.u=Date.now();persist();writeUrl();homeIcon()}
+  if(!isExample){data.u=Date.now();persist();writeUrl();homeIcon();afterSave()}
   render();
 }
 function syncPills(){
@@ -812,8 +929,241 @@ function syncPills(){
 document.querySelectorAll('[data-finish-pill]').forEach(function(p){p.addEventListener('click',function(){setFinish(p.dataset.finishPill)})});
 $('pillCustom').addEventListener('input',function(){setFinish(this.value)});
 
+// ================= Accounts (Supabase) =================
+let session=null,myCard=null,syncedUid=null,editingSlug=false,syncT=0,slugT=0,slugSeq=0;
+const OWNER_KEY='conex.owner',PEND_KEY='conex.pendingSlug';
+const host=location.host||'conex.cards';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function shortUrl(slug){return location.origin+'/'+slug}
+function shareSlug(){return viewer?(slugMode?pathSlug:''):(myCard?myCard.slug:'')}
+function slugify(v){return (v||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ')
+  .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32).replace(/-+$/,'')}
+function slugProblem(v){
+  if(v.length<3)return 'Use at least 3 characters.';
+  if(!/^[a-z0-9][a-z0-9-]{1,30}[a-z0-9]$/.test(v))return 'Use letters, numbers and dashes. No dash at the start or end.';
+  if(RESERVED.indexOf(v)>=0)return 'That one is reserved. Try another.';
+  return '';
+}
+function suggestSlug(){const first=(data.name||'').trim().split(/\s+/)[0];return slugify(data.company)||slugify(first)||slugify(data.name)}
+function cardData(){return Object.assign({},data)}
+function uid(){return session&&session.user&&session.user.id}
+function slugMsg(t,kind){const m=$('slugMsg');m.textContent=t||'';m.className='slug-msg'+(kind?' '+kind:'')}
+
+function renderAcct(){
+  $('wSignIn').hidden=!sb;$('exSignIn').hidden=!sb||!!session;
+  $('wSignIn').textContent=session?'My card':'Sign in';
+  const a=$('acct');
+  if(!sb||viewer||isExample){a.hidden=true;return}
+  a.hidden=false;
+  const owned=!!(session&&myCard&&!editingSlug);
+  $('acctOwned').hidden=!owned;$('acctClaim').hidden=owned;
+  $('slugPre').textContent=host+'/';
+  if(owned){
+    $('ownedUrl').textContent=host+'/'+myCard.slug;
+    $('acctWho').textContent='Saved to your account'+(session.user.email?' · '+session.user.email:'');
+    return;
+  }
+  $('acctH').textContent=editingSlug?'Change your link':'Get your own Conex link';
+  $('acctLead').textContent=editingSlug?'Your old link stops working once you change it.':
+    session?'Pick your link. Your card saves to your account.':'Sign in to save your card to your account and share a short link.';
+  $('claimBtn').textContent=editingSlug?'Save new link':session?'Claim my link':'Save & claim my link';
+  $('acctSignIn').hidden=!!session||editingSlug;
+  const inp=$('slugInput');
+  if(!inp.value){inp.value=editingSlug&&myCard?myCard.slug:(ls(PEND_KEY)||suggestSlug());checkSlug()}
+}
+
+function checkSlug(){
+  const inp=$('slugInput');
+  const clean=inp.value.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'').slice(0,32);
+  if(clean!==inp.value)inp.value=clean;
+  clearTimeout(slugT);const mine=++slugSeq;
+  const prob=slugProblem(clean);
+  if(prob){slugMsg(prob,'bad');return}
+  if(!sb){slugMsg('');return}
+  if(myCard&&myCard.slug===clean){slugMsg('This is your current link.','ok');return}
+  slugMsg('Checking…');
+  slugT=setTimeout(async function(){
+    try{const free=await slugFree(clean);if(mine!==slugSeq)return;
+      slugMsg(free?host+'/'+clean+' is available.':'Someone already has that one. Try another.',free?'ok':'bad')}
+    catch(e){if(mine===slugSeq)slugMsg("Couldn't check right now. You can still try.")}
+  },350);
+}
+async function slugFree(v){
+  const r=await sb.from('cards').select('owner').eq('slug',v).maybeSingle();
+  if(r.error)throw r.error;
+  return !r.data||r.data.owner===uid();
+}
+async function claim(v){
+  const prob=slugProblem(v);if(prob){slugMsg(prob,'bad');return false}
+  const btn=$('claimBtn');btn.disabled=true;slugMsg('Saving…');
+  try{
+    let r;
+    if(myCard)r=await sb.from('cards').update({slug:v,data:cardData()}).eq('owner',uid()).select().single();
+    else r=await sb.from('cards').upsert({owner:uid(),slug:v,data:cardData()},{onConflict:'owner'}).select().single();
+    if(r.error){
+      const msg=r.error.code==='23505'?'Someone already has '+host+'/'+v+'. Try another.':
+        r.error.code==='23514'?'Use letters, numbers and dashes only.':"Couldn't save your link. Check your connection and try again.";
+      slugMsg(msg,'bad');ls(PEND_KEY,v);renderAcct();return false;
+    }
+    myCard=r.data;editingSlug=false;ls(OWNER_KEY,uid());ls(PEND_KEY,null);$('slugInput').value='';
+    render();toast('Your link is live: '+host+'/'+v);return true;
+  }finally{btn.disabled=false}
+}
+function afterSave(){
+  if(!sb||!session||isExample)return;
+  if(!myCard){const v=ls(PEND_KEY)||suggestSlug();if(!slugProblem(v))claim(v);else renderAcct();return}
+  clearTimeout(syncT);
+  syncT=setTimeout(async function(){
+    const r=await sb.from('cards').update({data:cardData()}).eq('owner',uid()).select().single();
+    if(r.error)toast("Couldn't save to your account. Check your connection.");else myCard=r.data;
+  },600);
+}
+
+async function onSession(sess,quiet){
+  session=sess||null;renderAcct();
+  if(!session){myCard=null;syncedUid=null;renderAcct();return}
+  if(viewer||syncedUid===session.user.id)return;
+  syncedUid=session.user.id;
+  const r=await sb.from('cards').select('*').eq('owner',session.user.id).maybeSingle();
+  if(r.error){toast("Couldn't load your account. Check your connection.");syncedUid=null;return}
+  const localOwner=ls(OWNER_KEY);
+  closeAuth();
+  if(r.data){
+    myCard=r.data;const remote=r.data.data||{};
+    if(!isExample&&localOwner===session.user.id&&(data.u||0)>(remote.u||0)){afterSave()}
+    else{data=Object.assign({},remote);isExample=false;persist();writeUrl();homeIcon()}
+    ls(OWNER_KEY,session.user.id);
+    if(document.body.classList.contains('is-welcome'))showWelcome(false);
+    render();if(!quiet)toast('Signed in');
+    return;
+  }
+  // signed in, no card on the account yet
+  if(!isExample&&(!localOwner||localOwner===session.user.id)){
+    ls(OWNER_KEY,session.user.id);
+    if(document.body.classList.contains('is-welcome'))showWelcome(false);
+    const v=ls(PEND_KEY)||suggestSlug();
+    if(!slugProblem(v)&&await claim(v))return;
+    render();document.getElementById('acct').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  if(!isExample){data=Object.assign({},EXAMPLE);isExample=true;ls(KEY,null);ls(OWNER_KEY,null)}
+  render();startCreate();toast('Signed in. Now make your card.');
+}
+
+// ---- sign-in sheet ----
+function aMsg(t,kind){const m=$('aMsg');m.textContent=t||'';m.className='a-msg'+(kind?' '+kind:'')}
+function setTab(which){
+  const link=which==='link',pass=which==='pass',np=which==='new';
+  $('fLink').hidden=!link;$('fPass').hidden=!pass;$('fNew').hidden=!np;$('authTabs').hidden=np;
+  $('tabLink').setAttribute('aria-selected',String(link));$('tabPass').setAttribute('aria-selected',String(pass));
+  aMsg('');
+}
+function openAuth(mode,title,sub){
+  $('authTitle').textContent=title||'Sign in to Conex';
+  $('authSub').textContent=sub||"Your card saves to your account, so it's there on any phone.";
+  setTab(mode||'link');$('authSheet').hidden=false;
+  setTimeout(function(){const f=mode==='new'?$('a-newpass'):mode==='pass'?$('a-email2'):$('a-email1');try{f.focus()}catch(e){}},50);
+}
+function closeAuth(){$('authSheet').hidden=true}
+function emailOk(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
+function authErr(e){
+  const m=(e&&e.message)||'';
+  if(/invalid login/i.test(m))return "That email and password don't match. Try again, or tap “Forgot password?”.";
+  if(/not confirmed/i.test(m))return 'Confirm your email first. Check your inbox for the link we sent.';
+  if(/already registered|already exists/i.test(m))return 'There is already an account with that email. Sign in instead.';
+  if(/at least 6|password should/i.test(m))return 'Use a password with at least 6 characters.';
+  if(/rate limit|too many|security purposes/i.test(m))return 'Too many tries. Wait a minute, then try again.';
+  return m?'Something went wrong: '+m:"Couldn't reach Conex. Check your connection.";
+}
+async function busy(btn,fn){btn.disabled=true;try{await fn()}catch(e){aMsg(authErr(e),'bad')}finally{btn.disabled=false}}
+const redirectTo=location.origin+'/';
+$('tabLink').addEventListener('click',function(){setTab('link')});
+$('tabPass').addEventListener('click',function(){setTab('pass')});
+$('authClose').addEventListener('click',closeAuth);
+$('authSheet').addEventListener('click',function(e){if(e.target===this)closeAuth()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('authSheet').hidden)closeAuth()});
+$('fLink').addEventListener('submit',function(e){e.preventDefault();
+  const email=$('a-email1').value.trim();if(!emailOk(email)){aMsg('Enter a valid email address.','bad');return}
+  busy($('a-sendlink'),async function(){
+    const r=await sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:redirectTo}});
+    if(r.error)throw r.error;
+    aMsg('Check your email. Tap the link we sent to '+email+' to sign in.','ok');
+  });
+});
+$('fPass').addEventListener('submit',function(e){e.preventDefault();
+  const email=$('a-email2').value.trim(),pw=$('a-pass').value;
+  if(!emailOk(email)){aMsg('Enter a valid email address.','bad');return}
+  if(!pw){aMsg('Enter your password.','bad');return}
+  busy($('a-signin'),async function(){
+    const r=await sb.auth.signInWithPassword({email:email,password:pw});if(r.error)throw r.error;
+  });
+});
+$('a-signup').addEventListener('click',function(){
+  const email=$('a-email2').value.trim(),pw=$('a-pass').value;
+  if(!emailOk(email)){aMsg('Enter a valid email address.','bad');return}
+  if(pw.length<6){aMsg('Use a password with at least 6 characters.','bad');return}
+  busy($('a-signup'),async function(){
+    const r=await sb.auth.signUp({email:email,password:pw,options:{emailRedirectTo:redirectTo}});if(r.error)throw r.error;
+    if(!r.data||!r.data.session)aMsg('Almost done. Check your email to confirm your account, then sign in.','ok');
+  });
+});
+$('a-forgot').addEventListener('click',function(){
+  const email=$('a-email2').value.trim();if(!emailOk(email)){aMsg('Enter your email above first.','bad');return}
+  busy($('a-forgot'),async function(){
+    const r=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirectTo});if(r.error)throw r.error;
+    aMsg('We sent a password reset link to '+email+'.','ok');
+  });
+});
+$('fNew').addEventListener('submit',function(e){e.preventDefault();
+  const pw=$('a-newpass').value;if(pw.length<6){aMsg('Use a password with at least 6 characters.','bad');return}
+  busy($('a-savepass'),async function(){
+    const r=await sb.auth.updateUser({password:pw});if(r.error)throw r.error;
+    aMsg('Password updated.','ok');setTimeout(closeAuth,900);
+  });
+});
+
+// ---- account panel ----
+$('slugInput').addEventListener('input',checkSlug);
+$('claimBtn').addEventListener('click',function(){
+  const v=$('slugInput').value;const prob=slugProblem(v);if(prob){slugMsg(prob,'bad');return}
+  if(!session){ls(PEND_KEY,v);openAuth('link','Save your card','Sign in and your card is saved with the link '+host+'/'+v+'.');return}
+  claim(v);
+});
+$('acctSignIn').addEventListener('click',function(){openAuth('link')});
+$('exSignIn').addEventListener('click',function(){openAuth('link')});
+$('wSignIn').addEventListener('click',function(){if(session){showWelcome(false);return}openAuth('link')});
+$('copyLinkBtn').addEventListener('click',function(){copy(shortUrl(myCard.slug),'Link copied')});
+$('changeSlugBtn').addEventListener('click',function(){editingSlug=true;$('slugInput').value='';renderAcct();$('slugInput').focus()});
+$('signOutBtn').addEventListener('click',async function(){
+  this.disabled=true;
+  try{await sb.auth.signOut()}catch(e){}
+  ls(KEY,null);ls(OWNER_KEY,null);ls(PEND_KEY,null);ls(WKEY,null);
+  try{history.replaceState(null,'','/')}catch(e){}
+  location.reload();
+});
+
+// ---- card pages: conex.cards/<slug> ----
+async function loadSlug(){
+  $('heading').textContent='';
+  const missing=function(){document.body.classList.remove('is-loading');document.body.classList.add('is-missing');$('nfSlug').textContent=host+'/'+pathSlug};
+  if(!sb){missing();return}
+  try{
+    const r=await sb.from('cards').select('slug,data').eq('slug',pathSlug).maybeSingle();
+    if(r.error||!r.data){missing();return}
+    data=Object.assign({},r.data.data);document.body.classList.remove('is-loading');render();
+  }catch(e){missing()}
+}
+if(sb){sb.auth.onAuthStateChange(function(ev,sess){
+  // run outside the auth callback (Supabase advises against calling it from inside)
+  setTimeout(function(){
+    if(ev==='PASSWORD_RECOVERY'){session=sess;openAuth('new','Set a new password','');return}
+    if(ev==='SIGNED_OUT'){onSession(null);return}
+    onSession(sess,ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED'||ev==='USER_UPDATED');
+  },0);
+})}
+
 paintFinishes();
-render();
+if(slugMode)loadSlug();else render();
 if(!framed){writeUrl();homeIcon()}
 if(!viewer&&isExample){let seen=false;try{seen=localStorage.getItem(WKEY)==='1'}catch(e){}if(!seen)showWelcome(true)}
 })();
